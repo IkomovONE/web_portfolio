@@ -20,6 +20,10 @@ export const metadata: Metadata = {
   creator: "Daniil Komov",
   publisher: "Daniil Komov",
   robots: "index, follow",
+  icons: {
+    icon: "/favicon.ico",
+    apple: "/apple-touch-icon.png",
+  },
   openGraph: {
     type: "website",
     locale: "en_US",
