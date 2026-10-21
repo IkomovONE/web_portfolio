@@ -9,6 +9,7 @@ const sections = [
   { id: "experience", label: "Experience" },
   { id: "projects", label: "Projects" },
   { id: "skills", label: "Skills" },
+  { id: "recommendations", label: "Recommendations" },
   { id: "contact", label: "Contact" },
 ];
 
@@ -40,7 +41,7 @@ export function Navigation() {
       <div className="max-w-6xl mx-auto px-6">
         <div className="flex items-center justify-between h-16 lg:h-20">
           <Link href="/" className="font-bold text-xl text-zinc-900 dark:text-white">
-            AM
+            DK
           </Link>
 
           <div className="hidden lg:flex items-center gap-8">

@@ -9,6 +9,7 @@ const About = dynamic(() => import("@/components/sections/About").then(m => m.Ab
 const Experience = dynamic(() => import("@/components/sections/Experience").then(m => m.Experience), { ssr: false });
 const Projects = dynamic(() => import("@/components/sections/Projects").then(m => m.Projects), { ssr: false });
 const Skills = dynamic(() => import("@/components/sections/Skills").then(m => m.Skills), { ssr: false });
+const Recommendations = dynamic(() => import("@/components/sections/Recommendations").then(m => m.Recommendations), { ssr: false });
 const Contact = dynamic(() => import("@/components/sections/Contact").then(m => m.Contact), { ssr: false });
 
 export default function Home() {
@@ -21,6 +22,7 @@ export default function Home() {
         <Experience />
         <Projects />
         <Skills />
+        <Recommendations />
         <Contact />
       </main>
       <Footer />

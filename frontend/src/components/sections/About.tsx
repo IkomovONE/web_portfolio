@@ -2,13 +2,13 @@
 
 import { useInView } from "react-intersection-observer";
 import { Card, CardContent } from "@/components/ui/Card";
-import { about, personalInfo } from "@/data/portfolio";
+import { about, personalInfo, languages } from "@/data/portfolio";
 
 export function About() {
   const { ref, inView } = useInView({ threshold: 0.1, triggerOnce: true });
 
   return (
-    <section ref={ref} className="py-20 lg:py-32 px-6 bg-zinc-50 dark:bg-zinc-950">
+    <section id="about" ref={ref} className="py-20 lg:py-32 px-6 bg-zinc-50 dark:bg-zinc-950">
       <div className="max-w-6xl mx-auto">
         <div className="text-center mb-16">
           <span className="inline-block px-4 py-1.5 rounded-full bg-indigo-100 dark:bg-indigo-900/30 text-indigo-700 dark:text-indigo-300 text-sm font-medium mb-4">
@@ -108,6 +108,20 @@ export function About() {
               </div>
             </Card>
           ))}
+        </div>
+
+        <div className="mt-16" style={{ animationDelay: "400ms" }}>
+          <Card variant="bordered" padding="lg" className={`${inView ? "animate-fade-in-up opacity-100" : "opacity-0"}`}>
+            <h3 className="text-2xl font-bold text-zinc-900 dark:text-white mb-6 text-center">Languages</h3>
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+              {languages.map((lang, index) => (
+                <div key={index} className="text-center p-4 bg-zinc-50 dark:bg-zinc-800/50 rounded-xl">
+                  <p className="font-semibold text-zinc-900 dark:text-white">{lang.name}</p>
+                  <p className="text-sm text-zinc-600 dark:text-zinc-400 mt-1">{lang.level}</p>
+                </div>
+              ))}
+            </div>
+          </Card>
         </div>
       </div>
     </section>

@@ -15,7 +15,7 @@ export function Skills() {
   const { ref, inView } = useInView({ threshold: 0.1, triggerOnce: true });
 
   return (
-    <section ref={ref} className="py-20 lg:py-32 px-6 bg-zinc-50 dark:bg-zinc-950">
+    <section id="skills" ref={ref} className="py-20 lg:py-32 px-6 bg-zinc-50 dark:bg-zinc-950">
       <div className="max-w-6xl mx-auto">
         <div className="text-center mb-16">
           <span className="inline-block px-4 py-1.5 rounded-full bg-indigo-100 dark:bg-indigo-900/30 text-indigo-700 dark:text-indigo-300 text-sm font-medium mb-4">
@@ -69,9 +69,9 @@ export function Skills() {
 
         <div className="mt-16" style={{ animationDelay: "400ms" }}>
           <Card variant="bordered" padding="lg" className={`${inView ? "animate-fade-in-up opacity-100" : "opacity-0"}`}>
-            <h3 className="text-2xl font-bold text-zinc-900 dark:text-white mb-6 text-center">Currently Learning</h3>
+            <h3 className="text-2xl font-bold text-zinc-900 dark:text-white mb-6 text-center">Currently Exploring</h3>
             <div className="flex flex-wrap justify-center gap-3">
-              {["Rust", "WebAssembly", "Kubernetes", "GraphQL Federation", "Edge Computing"].map((tech) => (
+              {["Kubernetes", "GraphQL", "Rust", "AI/ML Integration", "System Design"].map((tech) => (
                 <span key={tech} className="px-4 py-2 rounded-full bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 font-medium border border-zinc-200 dark:border-zinc-700">
                   {tech}
                 </span>

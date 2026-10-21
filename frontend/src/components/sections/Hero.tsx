@@ -13,7 +13,7 @@ export function Hero() {
     setTimeout(() => setVisible(true), 100);
   }, []);
 
-  const roles = ["Full Stack Developer", "Software Engineer", "Open Source Contributor", "Problem Solver"];
+  const roles = ["Junior Software Engineer", "Backend Developer", "Cloud Engineer", "Problem Solver"];
   const [currentRole, setCurrentRole] = useState(0);
   const [text, setText] = useState("");
   const [isDeleting, setIsDeleting] = useState(false);
@@ -115,10 +115,10 @@ export function Hero() {
                       <div className="w-3 h-3 rounded-full bg-emerald-500" />
                     </div>
                     <pre className="whitespace-pre-wrap"><code>{`const developer = {
-  name: "Alex Morgan",
-  role: "Full Stack Developer",
-  stack: ["React", "Node.js", "TypeScript", "AWS"],
-  currentlyLearning: "Rust & WebAssembly",
+  name: "Daniil Komov",
+  role: "Junior Software Engineer",
+  stack: ["Go", "TypeScript", "Python", "AWS"],
+  education: "MSc Software & Systems Engineering",
   openToWork: true
 };
 
@@ -135,16 +135,16 @@ console.log("Let's build something great!");`}</code></pre>
 
         <div className="mt-20 grid grid-cols-3 gap-8 text-center" style={{ animationDelay: "400ms" }}>
           <div className={visible ? "animate-fade-in-up opacity-100" : "opacity-0"}>
-            <div className="text-4xl lg:text-5xl font-bold text-zinc-900 dark:text-white">5+</div>
-            <div className="text-zinc-600 dark:text-zinc-400 mt-1">Years Experience</div>
+            <div className="text-4xl lg:text-5xl font-bold text-zinc-900 dark:text-white">2026</div>
+            <div className="text-zinc-600 dark:text-zinc-400 mt-1">Graduated MSc</div>
           </div>
           <div className={visible ? "animate-fade-in-up opacity-100" : "opacity-0"} style={{ animationDelay: "100ms" }}>
-            <div className="text-4xl lg:text-5xl font-bold text-zinc-900 dark:text-white">50+</div>
-            <div className="text-zinc-600 dark:text-zinc-400 mt-1">Projects Completed</div>
+            <div className="text-4xl lg:text-5xl font-bold text-zinc-900 dark:text-white">2</div>
+            <div className="text-zinc-600 dark:text-zinc-400 mt-1">Major Projects</div>
           </div>
           <div className={visible ? "animate-fade-in-up opacity-100" : "opacity-0"} style={{ animationDelay: "200ms" }}>
-            <div className="text-4xl lg:text-5xl font-bold text-zinc-900 dark:text-white">2k+</div>
-            <div className="text-zinc-600 dark:text-zinc-400 mt-1">GitHub Stars</div>
+            <div className="text-4xl lg:text-5xl font-bold text-zinc-900 dark:text-white">4</div>
+            <div className="text-zinc-600 dark:text-zinc-400 mt-1">Languages</div>
           </div>
         </div>
       </div>
