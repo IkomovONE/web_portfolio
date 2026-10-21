@@ -62,7 +62,7 @@ export function Hero() {
             </div>
 
             <h1 className="text-5xl lg:text-7xl font-bold tracking-tight text-zinc-900 dark:text-white mb-6 leading-[1.1]">
-              Hi, I&apos;m <span className="text-indigo-600 dark:text-indigo-400">{personalInfo.name}</span>
+              Hi, I&apos;m <span className="text-pink-600 dark:text-pink-400">{personalInfo.name}</span>
             </h1>
 
             <div className="mb-8 min-h-[60px]">
