@@ -1,0 +1,69 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+
+  // Sonnet for bulk work; Opus is pulled in for architecture and review only.
+  "model": "openrouter/anthropic/claude-sonnet-5.5",
+
+  "compaction": {
+    "auto": true,
+    "keep": { "tokens": 15000 },
+    "buffer": 20000
+  },
+  "tool_output": {
+    "max_lines": 400,
+    "max_bytes": 20000
+  },
+
+  // Building from the iPad: pre-approve the everyday dev commands so the
+  // agent does not stall on a permission prompt you cannot easily answer.
+  "permissions": [
+    { "action": "shell", "resource": "npm run *", "effect": "allow" },
+    { "action": "shell", "resource": "npm install*", "effect": "allow" },
+    { "action": "shell", "resource": "npm ci", "effect": "allow" },
+    { "action": "shell", "resource": "git status*", "effect": "allow" },
+    { "action": "shell", "resource": "git diff*", "effect": "allow" },
+    { "action": "shell", "resource": "git log*", "effect": "allow" },
+    { "action": "shell", "resource": "git add*", "effect": "allow" },
+    { "action": "shell", "resource": "git commit*", "effect": "allow" },
+    { "action": "shell", "resource": "git push*", "effect": "allow" },
+    { "action": "shell", "resource": "ls*", "effect": "allow" },
+    { "action": "shell", "resource": "cat*", "effect": "allow" }
+  ],
+
+  "providers": {
+    "openrouter": {
+      "models": {
+        "anthropic/claude-opus-5.5": {
+          "limit": { "context": 200000, "output": 8000 },
+          "settings": { "reasoningEffort": "medium" }
+        },
+        "anthropic/claude-sonnet-5.5": {
+          "limit": { "context": 200000, "output": 8000 },
+          "settings": { "reasoningEffort": "medium" }
+        },
+        "anthropic/claude-haiku-5.5": {
+          // Keep context under 100k: Haiku jumps from $0.10/$0.50 to
+          // $0.50/$2.50 above 100K on Zen and Go.
+          "limit": { "context": 100000, "output": 8000 },
+          "settings": { "reasoningEffort": "medium" }
+        }
+      }
+    }
+  },
+
+  "agents": {
+    "architect": {
+      "description": "Designs the structure before code is written: component tree, data model, file layout. Use before a large build.",
+      "mode": "subagent",
+      "model": "openrouter/anthropic/claude-opus-5.5#high"
+    },
+    "reviewer": {
+      "description": "Reviews changed code for correctness, accessibility, and Next.js 16 API mistakes. Read-only.",
+      "mode": "subagent",
+      "model": "openrouter/anthropic/claude-opus-5.5#high",
+      "permissions": [
+        { "action": "edit", "resource": "*", "effect": "deny" }
+      ]
+    }
+  }
+}
