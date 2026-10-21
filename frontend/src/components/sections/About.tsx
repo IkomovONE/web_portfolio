@@ -1,8 +1,8 @@
 "use client";
 
 import { useInView } from "react-intersection-observer";
-import { Card, CardContent } from "@/components/ui/Card";
-import { about, personalInfo, languages } from "@/data/portfolio";
+import { Card } from "@/components/ui/Card";
+import { about, languages } from "@/data/portfolio";
 
 export function About() {
   const { ref, inView } = useInView({ threshold: 0.1, triggerOnce: true });

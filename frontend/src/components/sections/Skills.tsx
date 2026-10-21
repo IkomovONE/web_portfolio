@@ -2,7 +2,7 @@
 
 import { useInView } from "react-intersection-observer";
 import { skills } from "@/data/portfolio";
-import { Card, CardContent } from "@/components/ui/Card";
+import { Card } from "@/components/ui/Card";
 
 const skillCategories = [
   { key: "frontend", label: "Frontend", icon: "M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4", color: "indigo" },

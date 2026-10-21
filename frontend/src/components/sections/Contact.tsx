@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useInView } from "react-intersection-observer";
 import { Button } from "@/components/ui/Button";
-import { Card, CardContent } from "@/components/ui/Card";
+import { Card } from "@/components/ui/Card";
 import { personalInfo } from "@/data/portfolio";
 
 export function Contact() {

@@ -1,14 +1,21 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useSyncExternalStore } from "react";
 import { personalInfo } from "@/data/portfolio";
 
-export function Footer() {
-  const [currentYear, setCurrentYear] = useState(2026);
+// Evaluated once at module load. React requires getServerSnapshot to return a
+// cached value, otherwise it loops forever during prerendering.
+const SERVER_YEAR = new Date().getFullYear();
 
-  useEffect(() => {
-    setCurrentYear(new Date().getFullYear());
-  }, []);
+export function Footer() {
+  // The year differs between a prerendered server snapshot and the client,
+  // so read it through useSyncExternalStore rather than updating state in
+  // an effect - that would cause a cascading re-render on every load.
+  const currentYear = useSyncExternalStore(
+    () => () => {},
+    () => new Date().getFullYear(),
+    () => SERVER_YEAR,
+  );
 
   return (
     <footer className="bg-zinc-50 dark:bg-zinc-950 border-t border-zinc-200 dark:border-zinc-800 py-12 px-6">

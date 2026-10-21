@@ -1,7 +1,7 @@
 "use client";
 
 import { useInView } from "react-intersection-observer";
-import { Card, CardContent, CardFooter } from "@/components/ui/Card";
+import { Card, CardContent } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
 import { Tag } from "@/components/ui/Tag";
 import { projects } from "@/data/portfolio";
@@ -20,7 +20,7 @@ export function Projects() {
             Selected Work
           </h2>
           <p className="text-lg text-zinc-600 dark:text-zinc-400 max-w-2xl mx-auto">
-            A collection of projects I've built during my studies and personal time
+            A collection of projects I&rsquo;ve built during my studies and personal time
           </p>
         </div>
 

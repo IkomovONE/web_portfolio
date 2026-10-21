@@ -44,7 +44,7 @@ export function Recommendations() {
                   </div>
                 </div>
                 <p className="text-zinc-700 dark:text-zinc-300 leading-relaxed text-base">
-                  "{rec.text}"
+                  &quot;{rec.text}&quot;
                 </p>
               </CardContent>
             </Card>

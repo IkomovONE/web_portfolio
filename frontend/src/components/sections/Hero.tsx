@@ -4,16 +4,19 @@ import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/Button";
 import { personalInfo } from "@/data/portfolio";
 
+const roles = ["Junior Software Engineer", "Backend Developer", "Cloud Engineer", "Problem Solver"];
+
 export function Hero() {
   const [mounted, setMounted] = useState(false);
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    setMounted(true);
-    setTimeout(() => setVisible(true), 100);
+    const timer = setTimeout(() => {
+      setMounted(true);
+      setVisible(true);
+    }, 100);
+    return () => clearTimeout(timer);
   }, []);
-
-  const roles = ["Junior Software Engineer", "Backend Developer", "Cloud Engineer", "Problem Solver"];
   const [currentRole, setCurrentRole] = useState(0);
   const [text, setText] = useState("");
   const [isDeleting, setIsDeleting] = useState(false);
@@ -22,7 +25,7 @@ export function Hero() {
     if (!mounted) return;
 
     const role = roles[currentRole];
-    let speed = isDeleting ? 50 : 100;
+    const speed = isDeleting ? 50 : 100;
 
     const timeout = setTimeout(() => {
       if (isDeleting) {
