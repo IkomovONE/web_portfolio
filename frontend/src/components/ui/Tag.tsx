@@ -2,18 +2,18 @@
 
 interface TagProps {
   children: React.ReactNode;
-  variant?: "default" | "primary" | "success" | "warning" | "error";
+  variant?: "default" | "accent";
   size?: "sm" | "md";
   className?: string;
 }
 
+// A quiet label. Tags in this design are set in the body colour on a hairline
+// background, never in a saturated fill, so a row of them reads as one line of
+// text rather than a row of chips.
 export function Tag({ children, variant = "default", size = "md", className = "" }: TagProps) {
   const variants = {
-    default: "bg-zinc-100 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300",
-    primary: "bg-indigo-100 text-indigo-700 dark:bg-indigo-900/30 dark:text-indigo-400",
-    success: "bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400",
-    warning: "bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400",
-    error: "bg-rose-100 text-rose-700 dark:bg-rose-900/30 dark:text-rose-400",
+    default: "bg-transparent text-muted border-hairline",
+    accent: "bg-accent-tint text-accent border-transparent",
   };
 
   const sizes = {
@@ -22,7 +22,9 @@ export function Tag({ children, variant = "default", size = "md", className = ""
   };
 
   return (
-    <span className={`inline-flex items-center font-medium rounded-full ${variants[variant]} ${sizes[size]} ${className}`}>
+    <span
+      className={`inline-flex items-center font-medium border rounded-sm ${variants[variant]} ${sizes[size]} ${className}`}
+    >
       {children}
     </span>
   );

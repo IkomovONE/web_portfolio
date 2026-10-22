@@ -1,21 +1,34 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Instrument_Sans, Newsreader } from "next/font/google";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+// Newsreader for display type, Instrument Sans for everything else.
+const newsreader = Newsreader({
+  variable: "--font-newsreader",
   subsets: ["latin"],
+  display: "swap",
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const instrumentSans = Instrument_Sans({
+  variable: "--font-instrument-sans",
   subsets: ["latin"],
+  display: "swap",
 });
 
 export const metadata: Metadata = {
   title: "Daniil Komov | Junior Software Engineer",
-  description: "Junior Software Engineer (MSc Information Technology) focused on backend systems, cloud-native architecture, and API design. Built with Go, TypeScript, Python, and AWS.",
-  keywords: ["Junior Software Engineer", "Backend Developer", "Go", "TypeScript", "Python", "AWS", "Cloud Engineer", "Portfolio"],
+  description:
+    "Junior Software Engineer (MSc Information Technology) focused on backend systems, cloud-native architecture, and API design. Built with Go, TypeScript, Python, and AWS.",
+  keywords: [
+    "Junior Software Engineer",
+    "Backend Developer",
+    "Go",
+    "TypeScript",
+    "Python",
+    "AWS",
+    "Cloud Engineer",
+    "Portfolio",
+  ],
   authors: [{ name: "Daniil Komov" }],
   creator: "Daniil Komov",
   publisher: "Daniil Komov",
@@ -29,13 +42,15 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: "https://daniilkomov.dev",
     title: "Daniil Komov | Junior Software Engineer",
-    description: "Junior Software Engineer focused on backend systems, cloud-native architecture, and API design.",
+    description:
+      "Junior Software Engineer focused on backend systems, cloud-native architecture, and API design.",
     siteName: "Daniil Komov Portfolio",
   },
   twitter: {
     card: "summary_large_image",
     title: "Daniil Komov | Junior Software Engineer",
-    description: "Junior Software Engineer focused on backend systems, cloud-native architecture, and API design.",
+    description:
+      "Junior Software Engineer focused on backend systems, cloud-native architecture, and API design.",
     creator: "@daniilkomov",
   },
   verification: {
@@ -45,8 +60,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
-    { media: "(prefers-color-scheme: dark)", color: "#0a0a0a" },
+    { media: "(prefers-color-scheme: light)", color: "#fafaf9" },
+    { media: "(prefers-color-scheme: dark)", color: "#0c0a09" },
   ],
   width: "device-width",
   initialScale: 1,
@@ -55,14 +70,11 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${geistSans.variable} ${geistMono.variable} h-full antialiased scroll-smooth`}>
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-      </head>
-      <body className="min-h-full flex flex-col bg-white dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100">
-        {children}
-      </body>
+    <html
+      lang="en"
+      className={`${newsreader.variable} ${instrumentSans.variable} h-full antialiased scroll-smooth`}
+    >
+      <body className="min-h-full flex flex-col bg-background text-foreground">{children}</body>
     </html>
   );
 }

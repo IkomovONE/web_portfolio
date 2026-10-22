@@ -7,12 +7,14 @@ interface CardProps extends HTMLAttributes<HTMLDivElement> {
   padding?: "none" | "sm" | "md" | "lg";
 }
 
+// A flat surface defined by a hairline. No shadow, no hover lift, no radius
+// that says "material" - depth comes from the rule, not from elevation.
 export const Card = forwardRef<HTMLDivElement, CardProps>(
   ({ className = "", variant = "default", padding = "md", children, ...props }, ref) => {
     const variants = {
-      default: "bg-white dark:bg-zinc-900",
-      bordered: "bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800",
-      elevated: "bg-white dark:bg-zinc-900 shadow-lg dark:shadow-zinc-950/50",
+      default: "bg-surface border border-hairline",
+      bordered: "bg-surface border border-hairline",
+      elevated: "bg-surface border border-hairline",
     };
 
     const paddings = {
@@ -25,7 +27,7 @@ export const Card = forwardRef<HTMLDivElement, CardProps>(
     return (
       <div
         ref={ref}
-        className={`${variants[variant]} ${paddings[padding]} rounded-xl transition-all duration-300 hover:shadow-xl ${className}`}
+        className={`${variants[variant]} ${paddings[padding]} rounded-lg ${className}`}
         {...props}
       >
         {children}
@@ -58,7 +60,7 @@ CardContent.displayName = "CardContent";
 
 export const CardFooter = forwardRef<HTMLDivElement, HTMLAttributes<HTMLDivElement>>(
   ({ className = "", children, ...props }, ref) => (
-    <div ref={ref} className={`mt-4 pt-4 border-t border-zinc-200 dark:border-zinc-800 ${className}`} {...props}>
+    <div ref={ref} className={`mt-6 pt-6 border-t border-hairline ${className}`} {...props}>
       {children}
     </div>
   )
