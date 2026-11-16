@@ -9,6 +9,9 @@ const nextConfig: NextConfig = {
   // opened through the OpenTunnel host. Entries are bare hostnames - no
   // scheme, no port. The wildcard covers every route on this tunnel client.
   allowedDevOrigins: ["*.kkurr56hgi57.opentunnel.xyz"],
+  experimental: {
+    agentUpgrade: "security",
+  },
   turbopack: {
     rules: {
       "*.css": {
