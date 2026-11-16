@@ -3,7 +3,7 @@ export const personalInfo = {
   title: "Junior Software Engineer",
   tagline: "Backend systems, cloud-native architecture & API design. MSc Information Technology.",
   email: "daniil_komov@icloud.com",
-  phone: "",
+  phone: "+358 45 196 5940",
   github: "https://github.com/IkomovONE",
   linkedin: "https://linkedin.com/in/daniilkomov",
   twitter: "",
@@ -72,7 +72,40 @@ export const skills = {
 
 export const exploring = ["Kubernetes", "GraphQL", "Rust", "AI/ML integration", "System design"];
 
-export const projects = [
+export interface ProjectImage {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+}
+
+export interface Project {
+  id: number;
+  title: string;
+  description: string;
+  tags: string[];
+  github: string;
+  demo: string;
+  images: ProjectImage[];
+}
+
+export const projects: Project[] = [
+  {
+    id: 7,
+    title: "Trusted Trade Gateway",
+    description:
+      "A seller-side gateway that lets an external purchasing agent find products, get fixed-price quotes and place orders with a food-service wholesaler, within limits a human sets. Built for the Valio Aimo Trusted Trade Agents challenge at Junction 2026.",
+    tags: ["Python", "FastAPI", "PostgreSQL", "MCP", "LLM agents"],
+    github: "https://github.com/IkomovONE/trusted-trade-gateway",
+    demo: "https://demo.valioaimo.online",
+    images: [
+      { src: "/images/hackathon/orders.jpg", alt: "Orders waiting for approval in the gateway dashboard", width: 2000, height: 1124 },
+      { src: "/images/hackathon/flow.jpg", alt: "The purchase flow graph, from buyer request to signed order", width: 2000, height: 1128 },
+      { src: "/images/hackathon/stage-1.jpg", alt: "Presenting the project on the stage at Junction 2026", width: 1600, height: 900 },
+      { src: "/images/hackathon/stage-2.jpg", alt: "The project on the big screen at Junction 2026", width: 1600, height: 900 },
+      { src: "/images/hackathon/team.jpg", alt: "The team at Junction 2026", width: 900, height: 1600 },
+    ],
+  },
   {
     id: 1,
     title: "CloudBridge",
@@ -80,6 +113,8 @@ export const projects = [
       "Web application which gathers deals on electronics from Finnish stores and shows the best ones based on the user's selection. The whole app is hosted on AWS, with its own backend, frontend, scraper service, database and authentication service.",
     tags: ["AWS", "Go", "TypeScript", "Docker"],
     github: "https://github.com/IkomovONE/CloudBridge",
+    demo: "",
+    images: [],
   },
   {
     id: 2,
@@ -88,6 +123,8 @@ export const projects = [
       "IoT system that collects, stores and sends aquarium environment data to the OpenAI API for analysis, and suggests maintenance actions based on the evaluation.",
     tags: ["Python", "OpenAI API", "IoT", "FastAPI"],
     github: "https://github.com/IkomovONE/IoTQuarium_Monitoring",
+    demo: "",
+    images: [],
   },
   {
     id: 3,
@@ -96,6 +133,8 @@ export const projects = [
       "A personal AI assistant running locally on a Raspberry Pi, with a Telegram bot as the interface.",
     tags: ["Python", "Raspberry Pi", "Telegram"],
     github: "https://github.com/IkomovONE/RaspberryPersonalAI",
+    demo: "",
+    images: [],
   },
   {
     id: 4,
@@ -104,6 +143,8 @@ export const projects = [
       "An experimental web application for live flight tracking, with search for public figures' and other privacy-free aircraft.",
     tags: ["JavaScript", "Web"],
     github: "https://github.com/IkomovONE/LiveFlightTracker",
+    demo: "",
+    images: [],
   },
   {
     id: 5,
@@ -112,6 +153,8 @@ export const projects = [
       "A working example of a hybrid system of two databases. Dummy data lives in MongoDB and SQL, and a frontend reads, inserts, edits and deletes across both.",
     tags: ["Python", "MongoDB", "SQL"],
     github: "https://github.com/IkomovONE/HybridDB_Usage_Example",
+    demo: "",
+    images: [],
   },
   {
     id: 6,
@@ -120,6 +163,8 @@ export const projects = [
       "Operating Systems course project: pzip compresses and unpacks zip files using parallel processing.",
     tags: ["C", "Parallel processing"],
     github: "https://github.com/IkomovONE/Parallel_Zip",
+    demo: "",
+    images: [],
   },
 ];
 

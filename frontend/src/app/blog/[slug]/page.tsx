@@ -46,6 +46,7 @@ async function Post({ params }: { params: Params }) {
           {post.title}
         </h1>
         <p className="mt-6 text-lg lg:text-xl text-muted leading-snug text-pretty">{post.excerpt}</p>
+        {post.source && <p className="mt-4 text-sm text-subtle">{post.source}</p>}
 
         {post.images?.map((image) => (
           <figure key={image.src} className="mt-12">

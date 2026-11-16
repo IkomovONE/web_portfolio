@@ -23,9 +23,15 @@ export default function Home() {
               <span className="italic text-accent">Komov</span>
             </Line>
           </h1>
-          <div className="relative w-32 sm:w-40 lg:w-full aspect-[4/5] overflow-hidden rounded-sm animate-fade">
-            <Image src="/images/avatar.jpg" alt="Daniil Komov" fill priority sizes="(min-width: 1024px) 18rem, 9rem" className="object-cover" />
-          </div>
+          <Image
+            src="/images/avatar.png"
+            alt="Daniil Komov"
+            width={960}
+            height={874}
+            priority
+            sizes="(min-width: 1024px) 18rem, 9rem"
+            className="w-32 sm:w-40 lg:w-full h-auto justify-self-end lg:justify-self-stretch animate-fade"
+          />
         </div>
 
         <div

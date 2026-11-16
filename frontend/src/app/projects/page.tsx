@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { PageHeader } from "@/components/PageHeader";
+import { ProjectGallery } from "@/components/ProjectGallery";
 import { projects } from "@/data/portfolio";
 
 export const metadata: Metadata = {
@@ -36,16 +37,29 @@ export default function ProjectsPage() {
                     </li>
                   ))}
                 </ul>
-                {project.github && (
-                  <a
-                    href={project.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="w-fit text-sm font-medium text-accent underline underline-offset-4 decoration-accent/40 hover:decoration-accent transition-colors"
-                  >
-                    Source on GitHub
-                  </a>
-                )}
+                <div className="flex flex-col gap-3">
+                  {project.images.length > 0 && <ProjectGallery title={project.title} images={project.images} />}
+                  {project.github && (
+                    <a
+                      href={project.github}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex w-fit items-center justify-center rounded-md border border-hairline px-6 py-3 text-base font-medium hover:bg-tint transition-colors active:scale-[0.98]"
+                    >
+                      Source on GitHub
+                    </a>
+                  )}
+                  {project.demo && (
+                    <a
+                      href={project.demo}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="w-fit text-sm font-medium text-accent underline underline-offset-4 decoration-accent/40 hover:decoration-accent transition-colors"
+                    >
+                      Live demo
+                    </a>
+                  )}
+                </div>
               </div>
             </li>
           ))}

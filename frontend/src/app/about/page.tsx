@@ -25,9 +25,14 @@ export default function AboutPage() {
       <section className="px-6 pb-20">
         <div className="max-w-6xl mx-auto grid gap-14 lg:grid-cols-[1fr_1.4fr]">
           <div>
-            <div className="relative w-44 lg:w-56 aspect-[4/5] overflow-hidden rounded-sm mb-10">
-              <Image src="/images/avatar.jpg" alt="Daniil Komov" fill sizes="(min-width: 1024px) 14rem, 11rem" className="object-cover" />
-            </div>
+            <Image
+              src="/images/avatar.png"
+              alt="Daniil Komov"
+              width={960}
+              height={874}
+              sizes="(min-width: 1024px) 14rem, 11rem"
+              className="w-44 lg:w-56 h-auto mb-10"
+            />
             <div className="space-y-4 text-muted leading-relaxed text-pretty">
               {rest.map((paragraph) => (
                 <p key={paragraph}>{paragraph}</p>
