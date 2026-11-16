@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { CopyEmail } from "@/components/CopyEmail";
 import { Line } from "@/components/Line";
@@ -15,15 +16,20 @@ export default function Home() {
           </span>
         </div>
 
-        <h1 className="max-w-6xl mx-auto w-full font-display text-[clamp(4.5rem,24vw,15rem)] leading-[0.86] tracking-[-0.045em] mt-16">
-          <Line>Daniil</Line>
-          <Line delay={120}>
-            <span className="italic text-accent">Komov</span>
-          </Line>
-        </h1>
+        <div className="max-w-6xl mx-auto w-full grid grid-cols-1 lg:grid-cols-[1fr_minmax(0,18rem)] items-end gap-10 mt-16">
+          <h1 className="font-display text-[clamp(4.5rem,24vw,15rem)] leading-[0.86] tracking-[-0.045em]">
+            <Line>Daniil</Line>
+            <Line delay={120}>
+              <span className="italic text-accent">Komov</span>
+            </Line>
+          </h1>
+          <div className="relative w-32 sm:w-40 lg:w-full aspect-[4/5] overflow-hidden rounded-sm animate-fade">
+            <Image src="/images/avatar.jpg" alt="Daniil Komov" fill priority sizes="(min-width: 1024px) 18rem, 9rem" className="object-cover" />
+          </div>
+        </div>
 
         <div
-          className="max-w-6xl mx-auto w-full grid gap-8 md:grid-cols-[1fr_auto] md:items-end mt-16 animate-rise"
+          className="max-w-6xl mx-auto w-full grid gap-8 md:grid-cols-[1fr_auto] md:items-end mt-12 animate-rise"
           style={{ animationDelay: "300ms" }}
         >
           <p className="max-w-xl text-xl lg:text-2xl leading-snug text-pretty">{personalInfo.tagline}</p>

@@ -20,7 +20,8 @@ The audience is a hiring manager and a recruiter on a phone. The site should loo
 - `/about`: introduction, focus areas, experience, education, skills, languages
 - `/projects`: numbered project rows with tags and source links
 - `/references`: recommendations as large quotes
-- `/blog`: list of notes; `/blog/[slug]` for each post
+- `/blog`: list of posts, newest first; `/blog/[slug]` for each post
+- `/contact`: e-mail button, e-mail, phone (when set), GitHub, LinkedIn, location
 
 ## Structure
 
@@ -35,6 +36,7 @@ src/
     references/page.tsx
     blog/page.tsx
     blog/[slug]/page.tsx
+    contact/page.tsx
   components/
     Navigation.tsx      header (client: active route and mobile menu)
     Footer.tsx
@@ -50,7 +52,8 @@ src/
 ## Content rules
 
 - Copy lives in `src/data/`. Components do not hardcode prose.
-- Posts marked `draft: true` are drafts. Paragraphs in square brackets are placeholders for the owner to replace.
+- Posts have a `date` (ISO) and optional `images` with alt text. Post files live in `src/data/posts.ts`.
+- The phone number is empty until the owner supplies it. The contact page hides the row while it is empty.
 - Do not invent projects, employers, dates, metrics, certifications, or quotes. Add a clearly marked placeholder and tell the owner which entries need real details.
 
 ## Design rules
@@ -59,6 +62,8 @@ src/
 - No cards, no bento grids, no gradients or glow decoration, no backdrop blur, no emoji, no icon library.
 - Hairline rules and whitespace do the structural work.
 - Use "to" for date ranges, not dashes. Avoid dashes in copy generally.
+- Display headings use the `Line` mask. Keep its padding, or tall letters get clipped at the top.
+- Lists are smaller than their titles on purpose. Titles stay large; descriptions, tags and metadata stay small.
 - Motion is CSS only (`animate-line`, `animate-rise`, `animate-fade`) and respects reduced motion. Do not add scroll-triggered JavaScript for decoration.
 
 ## Code rules

@@ -18,7 +18,7 @@ export function CopyEmail({ email }: { email: string }) {
     <button
       type="button"
       onClick={copy}
-      className="inline-flex w-fit items-center rounded-md border border-on-solid/40 px-5 py-2.5 text-sm font-medium transition-colors duration-150 hover:bg-on-solid hover:text-solid active:scale-[0.98]"
+      className="inline-flex w-fit items-center rounded-md border border-on-solid/40 px-3.5 py-1.5 text-sm font-medium transition-colors duration-150 hover:bg-on-solid hover:text-solid active:scale-[0.98]"
     >
       {copied ? "Address copied" : "Copy address"}
     </button>

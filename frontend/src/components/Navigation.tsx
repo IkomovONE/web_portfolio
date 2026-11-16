@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { personalInfo, siteSections } from "@/data/portfolio";
+import { siteSections } from "@/data/portfolio";
 
 export function Navigation() {
   const pathname = usePathname();
@@ -48,12 +48,13 @@ export function Navigation() {
           })}
         </ul>
 
-        <a
-          href={`mailto:${personalInfo.email}`}
-          className="hidden lg:inline-flex items-center rounded-md bg-solid px-4 py-2 text-sm font-medium text-on-solid transition-opacity hover:opacity-90 active:scale-[0.98]"
+        <Link
+          href="/contact"
+          aria-current={isActive("/contact") ? "page" : undefined}
+          className="hidden lg:inline-flex items-center rounded-md bg-solid px-3.5 py-1.5 text-sm font-medium text-on-solid transition-opacity hover:opacity-90 active:scale-[0.98]"
         >
           Get in touch
-        </a>
+        </Link>
 
         <button
           type="button"
@@ -82,9 +83,13 @@ export function Navigation() {
               </li>
             ))}
             <li className="pt-6">
-              <a href={`mailto:${personalInfo.email}`} className="text-muted underline underline-offset-4 break-all">
-                {personalInfo.email}
-              </a>
+              <Link
+                href="/contact"
+                onClick={() => setOpen(false)}
+                className="inline-flex rounded-md bg-solid px-4 py-2 text-sm font-medium text-on-solid"
+              >
+                Get in touch
+              </Link>
             </li>
           </ul>
         </div>

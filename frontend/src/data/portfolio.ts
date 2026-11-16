@@ -3,6 +3,7 @@ export const personalInfo = {
   title: "Junior Software Engineer",
   tagline: "Backend systems, cloud-native architecture & API design. MSc Information Technology.",
   email: "daniil_komov@icloud.com",
+  phone: "",
   github: "https://github.com/IkomovONE",
   linkedin: "https://linkedin.com/in/daniilkomov",
   twitter: "",
@@ -26,6 +27,10 @@ Most of my work sits on AWS and I care about the parts of a system that nobody s
     {
       title: "API design",
       detail: "Versioned, documented interfaces other teams can build against",
+    },
+    {
+      title: "AI integrations",
+      detail: "Connecting language models to real systems, from sensor data sent to the OpenAI API to a personal assistant on a Raspberry Pi",
     },
   ],
   highlights: [
@@ -72,19 +77,49 @@ export const projects = [
     id: 1,
     title: "CloudBridge",
     description:
-      "Full-stack cloud application for discovering and comparing electronics deals across major Finnish retailers. Deployed with production-grade cloud architecture on AWS with secure authentication and modern UI.",
-    tags: ["Go", "TypeScript", "AWS", "Docker", "React"],
+      "Web application which gathers deals on electronics from Finnish stores and shows the best ones based on the user's selection. The whole app is hosted on AWS, with its own backend, frontend, scraper service, database and authentication service.",
+    tags: ["AWS", "Go", "TypeScript", "Docker"],
     github: "https://github.com/IkomovONE/CloudBridge",
-    demo: "",
   },
   {
     id: 2,
     title: "IoTQuarium",
     description:
-      "IoT system which collects and sends aquarium data to OpenAI for suggestions based on the evaluation. Inspired by passion for aquariums and wanting to improve the experience of aquarium keeping.",
+      "IoT system that collects, stores and sends aquarium environment data to the OpenAI API for analysis, and suggests maintenance actions based on the evaluation.",
     tags: ["Python", "OpenAI API", "IoT", "FastAPI"],
-    github: "https://github.com/IkomovONE/IoTQuarium",
-    demo: "",
+    github: "https://github.com/IkomovONE/IoTQuarium_Monitoring",
+  },
+  {
+    id: 3,
+    title: "Raspberry Personal AI",
+    description:
+      "A personal AI assistant running locally on a Raspberry Pi, with a Telegram bot as the interface.",
+    tags: ["Python", "Raspberry Pi", "Telegram"],
+    github: "https://github.com/IkomovONE/RaspberryPersonalAI",
+  },
+  {
+    id: 4,
+    title: "Live Flight Tracker",
+    description:
+      "An experimental web application for live flight tracking, with search for public figures' and other privacy-free aircraft.",
+    tags: ["JavaScript", "Web"],
+    github: "https://github.com/IkomovONE/LiveFlightTracker",
+  },
+  {
+    id: 5,
+    title: "Hybrid Database Example",
+    description:
+      "A working example of a hybrid system of two databases. Dummy data lives in MongoDB and SQL, and a frontend reads, inserts, edits and deletes across both.",
+    tags: ["Python", "MongoDB", "SQL"],
+    github: "https://github.com/IkomovONE/HybridDB_Usage_Example",
+  },
+  {
+    id: 6,
+    title: "Parallel Zip",
+    description:
+      "Operating Systems course project: pzip compresses and unpacks zip files using parallel processing.",
+    tags: ["C", "Parallel processing"],
+    github: "https://github.com/IkomovONE/Parallel_Zip",
   },
 ];
 
