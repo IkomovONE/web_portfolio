@@ -136,3 +136,16 @@ export const languages = [
   { name: "Finnish", level: "Intermediate (B1)" },
   { name: "Chinese", level: "Basic (A1)" },
 ];
+
+export const siteSections = [
+  { href: "/about", label: "About", note: "Who I am, what I build, where I studied" },
+  { href: "/projects", label: "Projects", note: "Two shipped projects with the source public" },
+  { href: "/references", label: "References", note: "What the people I worked with say" },
+  { href: "/blog", label: "Blog", note: "Notes on building and running software" },
+];
+
+export const nowItems = [
+  { label: "Working on", text: "This website, and writing up what I learn while building and running it." },
+  { label: "Learning", text: exploring.join(", ") },
+  { label: "Looking for", text: "Junior developer or cloud engineer roles" },
+];

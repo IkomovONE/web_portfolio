@@ -10,90 +10,72 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 ## Project
 
-Personal portfolio site. Next.js 16 (App Router) + React 19 + TypeScript + Tailwind v4.
+Personal portfolio for Daniil Komov, a junior software engineer. Next.js 16 (App Router, Cache Components) with React 19, TypeScript, and Tailwind v4.
 
-The audience is a hiring manager. The site must look intentional, load fast, work on a
-phone, and be simple enough that the owner can explain every line of it in an interview.
-That last point is a hard constraint: prefer the obvious implementation over the clever one.
+The audience is a hiring manager and a recruiter on a phone. The site should look deliberate, load fast, and be simple enough that the owner can explain every line of it in an interview.
 
-## Stack facts (Next.js 16 — verify against `node_modules/next/dist/docs/`)
+## Routes
 
-- Server Components are the default. Add `'use client'` only for interactivity.
-- `next/image` for images, `next/font` for fonts. No raw `<img>`, no manual font imports.
-- Route handlers live in `src/app/**/route.ts`.
-- `params` and `searchParams` are async in this version — await them.
-- Tailwind v4 is CSS-first: theme tokens live in `@theme` inside `src/app/globals.css`.
-  There is no `tailwind.config.js`; do not create one.
+- `/` home: name, a four-row index of the other pages, a short "Now" block, and a closing contact band
+- `/about`: introduction, focus areas, experience, education, skills, languages
+- `/projects`: numbered project rows with tags and source links
+- `/references`: recommendations as large quotes
+- `/blog`: list of notes; `/blog/[slug]` for each post
 
-## Existing structure — extend it, do not restructure it
+## Structure
 
 ```
 src/
   app/
-    layout.tsx        root layout, fonts, metadata
-    page.tsx          home — composes the sections
-    globals.css       theme tokens, base styles
+    layout.tsx          fonts, metadata, Navigation and Footer
+    page.tsx            home
+    globals.css         design tokens, animations
+    about/page.tsx
+    projects/page.tsx
+    references/page.tsx
+    blog/page.tsx
+    blog/[slug]/page.tsx
   components/
-    Navigation.tsx    top nav
+    Navigation.tsx      header (client: active route and mobile menu)
     Footer.tsx
-    sections/         Hero, About, Experience, Projects, Skills, Recommendations, Contact
-    ui/               Button, Card, Tag
+    PageHeader.tsx      label, display title, lede for subpages
+    Line.tsx            masked line reveal for display type
+    LocalTime.tsx       client only, time in Vantaa
+    CopyEmail.tsx       client only, copies the address
   data/
-    portfolio.ts      ALL content lives here
+    portfolio.ts        all personal content, skills, projects, experience, sections
+    posts.ts            blog posts
 ```
 
-## Content rules — important
+## Content rules
 
-All copy, projects, experience, skills and recommendations live in
-`src/data/portfolio.ts` as exported consts. **Components never hardcode text content.**
-The owner edits the data file, not the components. When adding a section, add its data
-to `portfolio.ts` first, then render it.
+- Copy lives in `src/data/`. Components do not hardcode prose.
+- Posts marked `draft: true` are drafts. Paragraphs in square brackets are placeholders for the owner to replace.
+- Do not invent projects, employers, dates, metrics, certifications, or quotes. Add a clearly marked placeholder and tell the owner which entries need real details.
 
-## Conventions in this codebase — match them
+## Design rules
 
-- Section components are `"use client"` and use `useInView` from
-  `react-intersection-observer` (`{ threshold: 0.1, triggerOnce: true }`) for scroll
-  reveals. Reuse that pattern for new sections rather than inventing another.
-- Named exports (`export function Projects()`), not default exports.
-- Every section is a `<section id="...">` — the id is the nav anchor. Keep them in sync
-  with `Navigation.tsx`.
-- Dark mode is class-based: `dark:` Tailwind variants. Light and dark must both look
-  deliberate; every colour pair needs checking in both.
-- Spacing rhythm already in use: `py-20 lg:py-32` on sections, `px-6` gutters,
-  `max-w-6xl mx-auto` inner wrapper, `mb-16` between the heading block and content.
-  Reuse these rather than inventing new scales.
-- The section heading pattern is a coloured pill label, then an `h2`, then a
-  `max-w-2xl` subtitle. Copy that structure for new sections.
+- One display face (Newsreader, roman and italic) and one text face (Instrument Sans). The accent colour is the only colour.
+- No cards, no bento grids, no gradients or glow decoration, no backdrop blur, no emoji, no icon library.
+- Hairline rules and whitespace do the structural work.
+- Use "to" for date ranges, not dashes. Avoid dashes in copy generally.
+- Motion is CSS only (`animate-line`, `animate-rise`, `animate-fade`) and respects reduced motion. Do not add scroll-triggered JavaScript for decoration.
 
-## Code style
+## Code rules
 
-- TypeScript strict. No `any`, no non-null assertions (`!`) to silence the compiler.
-- Prefer `const`. Comments explain *why*, never *what*.
-- One component per file; keep a component under ~150 lines.
-- No barrel files — import the module directly.
-
-## Accessibility and quality bar
-
-- Semantic HTML first: `header`, `nav`, `main`, `section`, `footer`, real `h1`–`h2` order.
-- Every image needs meaningful `alt` (or `alt=""` if decorative).
-- Interactive elements are real `button`/`a`, keyboard reachable, with a visible focus ring.
-- Contrast must pass WCAG AA in both light and dark mode.
-- Mobile-first: must not scroll horizontally at 320px.
+- Server Components by default. Add `"use client"` only where state or browser APIs are needed.
+- Named exports for components. Page files use default exports.
+- TypeScript strict. No `any`, no non-null assertions.
+- Do not use `ssr: false` for page content. Content must be in the prerendered HTML.
+- Read the relevant Next.js 16 guide in `node_modules/next/dist/docs/` before using an API for the first time.
 
 ## Before you say you are done
-
-Run both and fix everything they report:
 
 ```bash
 npm run lint
 npm run build
 ```
 
-Never report success while either command fails. If a build error appears, read the full
-error and fix the cause — do not disable a lint rule or add `any` to get a green build.
+Both must pass. Check the pages in a browser, not only the HTTP status. The styling was once silently missing while every URL returned 200.
 
-## Content accuracy
-
-This is a real CV. Do not invent projects, employers, dates, metrics, or certifications.
-If a section needs content that does not exist in `portfolio.ts`, add a clearly marked
-placeholder in the data file and tell the owner which entries need their real details.
+Contrast must meet WCAG AA in light and dark mode. Pages must not scroll horizontally at 320px.

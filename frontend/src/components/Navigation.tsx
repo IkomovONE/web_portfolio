@@ -1,106 +1,94 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
-
-const sections = [
-  { id: "about", label: "About" },
-  { id: "experience", label: "Experience" },
-  { id: "projects", label: "Projects" },
-  { id: "skills", label: "Skills" },
-  { id: "recommendations", label: "References" },
-  { id: "contact", label: "Contact" },
-];
+import { usePathname } from "next/navigation";
+import { personalInfo, siteSections } from "@/data/portfolio";
 
 export function Navigation() {
+  const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [open, setOpen] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 20);
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
+    const onScroll = () => setScrolled(window.scrollY > 16);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const scrollToSection = (id: string) => {
-    const element = document.getElementById(id);
-    if (element) {
-      element.scrollIntoView({ behavior: "smooth" });
-      setMobileMenuOpen(false);
-    }
-  };
+  const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
 
   return (
-    <nav
-      className={`fixed top-0 left-0 right-0 z-50 transition-colors duration-200 ${
-        scrolled ? "bg-background border-b border-hairline" : "bg-transparent border-b border-transparent"
+    <header
+      className={`fixed inset-x-0 top-0 z-50 border-b px-6 transition-colors duration-300 ${
+        scrolled || open ? "bg-background border-hairline" : "bg-transparent border-transparent"
       }`}
     >
-      <div className="max-w-5xl mx-auto px-6">
-        <div className="flex items-center justify-between h-16 lg:h-20">
-          <Link href="/" className="font-display text-xl text-foreground">
-            Daniil Komov
-          </Link>
+      <nav aria-label="Main" className="max-w-6xl mx-auto h-16 lg:h-20 flex items-center justify-between">
+        <Link href="/" onClick={() => setOpen(false)} className="font-display text-xl tracking-tight">
+          Daniil Komov
+        </Link>
 
-          <div className="hidden lg:flex items-center gap-8">
-            {sections.map((section) => (
-              <button
-                key={section.id}
-                onClick={() => scrollToSection(section.id)}
-                className="text-sm text-muted hover:text-foreground transition-colors duration-150"
-              >
-                {section.label}
-              </button>
-            ))}
-          </div>
-
-          <div className="hidden lg:flex items-center gap-4">
-            <button
-              onClick={() => scrollToSection("contact")}
-              className="px-4 py-2 rounded-md bg-accent-bg text-accent-fg font-medium hover:bg-accent-bg-hover transition-colors duration-150 text-sm active:scale-[0.98]"
-            >
-              Get in touch
-            </button>
-          </div>
-
-          <button
-            className="lg:hidden p-2 -mr-2 rounded-md text-muted hover:text-foreground transition-colors"
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            aria-label="Toggle menu"
-            aria-expanded={mobileMenuOpen}
-          >
-            <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-              {mobileMenuOpen ? (
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M6 18L18 6M6 6l12 12" />
-              ) : (
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M4 6h16M4 12h16M4 18h16" />
-              )}
-            </svg>
-          </button>
-        </div>
-
-        {mobileMenuOpen && (
-          <div className="lg:hidden py-4 border-t border-hairline animate-fade-in">
-            <div className="flex flex-col gap-1">
-              {sections.map((section) => (
-                <button
-                  key={section.id}
-                  onClick={() => scrollToSection(section.id)}
-                  className="text-left px-3 py-2.5 text-muted hover:text-foreground transition-colors rounded-md"
+        <ul className="hidden lg:flex items-center gap-9">
+          {siteSections.map((section) => {
+            const active = isActive(section.href);
+            return (
+              <li key={section.href}>
+                <Link
+                  href={section.href}
+                  aria-current={active ? "page" : undefined}
+                  className={`text-sm transition-colors duration-150 hover:text-accent ${
+                    active ? "text-foreground underline underline-offset-8 decoration-2 decoration-accent" : "text-muted"
+                  }`}
                 >
                   {section.label}
-                </button>
-              ))}
-              <button
-                onClick={() => scrollToSection("contact")}
-                className="mt-3 px-4 py-2.5 rounded-md bg-accent-bg text-accent-fg font-medium hover:bg-accent-bg-hover transition-colors duration-150 text-sm"
-              >
-                Get in touch
-              </button>
-            </div>
-          </div>
-        )}
-      </div>
-    </nav>
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+
+        <a
+          href={`mailto:${personalInfo.email}`}
+          className="hidden lg:inline-flex items-center rounded-md bg-solid px-4 py-2 text-sm font-medium text-on-solid transition-opacity hover:opacity-90 active:scale-[0.98]"
+        >
+          Get in touch
+        </a>
+
+        <button
+          type="button"
+          onClick={() => setOpen((value) => !value)}
+          aria-expanded={open}
+          aria-controls="mobile-menu"
+          className="lg:hidden -mr-2 p-2 text-sm font-medium text-muted hover:text-foreground transition-colors"
+        >
+          {open ? "Close" : "Menu"}
+        </button>
+      </nav>
+
+      {open && (
+        <div id="mobile-menu" className="lg:hidden border-t border-hairline bg-background px-6">
+          <ul className="max-w-6xl mx-auto py-8 flex flex-col gap-2">
+            {siteSections.map((section) => (
+              <li key={section.href}>
+                <Link
+                  href={section.href}
+                  onClick={() => setOpen(false)}
+                  aria-current={isActive(section.href) ? "page" : undefined}
+                  className="block font-display text-4xl tracking-tight py-2 hover:text-accent transition-colors"
+                >
+                  {section.label}
+                </Link>
+              </li>
+            ))}
+            <li className="pt-6">
+              <a href={`mailto:${personalInfo.email}`} className="text-muted underline underline-offset-4 break-all">
+                {personalInfo.email}
+              </a>
+            </li>
+          </ul>
+        </div>
+      )}
+    </header>
   );
 }

@@ -1,11 +1,13 @@
 import type { Metadata, Viewport } from "next";
 import { Instrument_Sans, Newsreader } from "next/font/google";
+import { Footer } from "@/components/Footer";
+import { Navigation } from "@/components/Navigation";
 import "./globals.css";
 
-// Newsreader for display type, Instrument Sans for everything else.
 const newsreader = Newsreader({
   variable: "--font-newsreader",
   subsets: ["latin"],
+  style: ["normal", "italic"],
   display: "swap",
 });
 
@@ -16,19 +18,13 @@ const instrumentSans = Instrument_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "Daniil Komov | Junior Software Engineer",
+  title: {
+    default: "Daniil Komov | Junior Software Engineer",
+    template: "%s | Daniil Komov",
+  },
   description:
     "Junior Software Engineer (MSc Information Technology) focused on backend systems, cloud-native architecture, and API design. Built with Go, TypeScript, Python, and AWS.",
-  keywords: [
-    "Junior Software Engineer",
-    "Backend Developer",
-    "Go",
-    "TypeScript",
-    "Python",
-    "AWS",
-    "Cloud Engineer",
-    "Portfolio",
-  ],
+  keywords: ["Junior Software Engineer", "Backend Developer", "Go", "TypeScript", "Python", "AWS", "Cloud Engineer", "Portfolio"],
   authors: [{ name: "Daniil Komov" }],
   creator: "Daniil Komov",
   publisher: "Daniil Komov",
@@ -42,26 +38,15 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: "https://daniilkomov.dev",
     title: "Daniil Komov | Junior Software Engineer",
-    description:
-      "Junior Software Engineer focused on backend systems, cloud-native architecture, and API design.",
-    siteName: "Daniil Komov Portfolio",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Daniil Komov | Junior Software Engineer",
-    description:
-      "Junior Software Engineer focused on backend systems, cloud-native architecture, and API design.",
-    creator: "@daniilkomov",
-  },
-  verification: {
-    google: "google-site-verification-code",
+    description: "Junior Software Engineer focused on backend systems, cloud-native architecture, and API design.",
+    siteName: "Daniil Komov",
   },
 };
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#fafaf9" },
-    { media: "(prefers-color-scheme: dark)", color: "#0c0a09" },
+    { media: "(prefers-color-scheme: light)", color: "#f3efe6" },
+    { media: "(prefers-color-scheme: dark)", color: "#100f0c" },
   ],
   width: "device-width",
   initialScale: 1,
@@ -70,11 +55,12 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html
-      lang="en"
-      className={`${newsreader.variable} ${instrumentSans.variable} h-full antialiased scroll-smooth`}
-    >
-      <body className="min-h-full flex flex-col bg-background text-foreground">{children}</body>
+    <html lang="en" className={`${newsreader.variable} ${instrumentSans.variable} h-full antialiased`}>
+      <body className="min-h-full flex flex-col bg-background text-foreground">
+        <Navigation />
+        <main className="flex-1">{children}</main>
+        <Footer />
+      </body>
     </html>
   );
 }
