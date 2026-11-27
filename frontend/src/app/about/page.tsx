@@ -1,43 +1,58 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { PageHeader } from "@/components/PageHeader";
-import { about, experience, languages, skills } from "@/data/portfolio";
+import { readContent } from "@/lib/db";
 
 export const metadata: Metadata = {
   title: "About",
   description: "Backend, cloud and AI integration work, education and experience of Daniil Komov.",
 };
 
-const skillGroups = [
-  { label: "Frontend", items: skills.frontend },
-  { label: "Backend", items: skills.backend },
-  { label: "Cloud and DevOps", items: skills.devops },
-  { label: "Tools", items: skills.tools },
-];
-
 export default function AboutPage() {
-  const [lede, ...rest] = about.description.split("\n\n");
+  const { personalInfo, about, experience, languages, skills } = readContent();
+  const [lede, ...rest] = about.description.split(/\r?\n\r?\n/);
+  const skillGroups = [
+    { label: "Frontend", items: skills.frontend },
+    { label: "Backend", items: skills.backend },
+    { label: "Cloud and DevOps", items: skills.devops },
+    { label: "Tools", items: skills.tools },
+  ];
 
   return (
     <>
-      <PageHeader label="About" title="About" lede={lede} />
+      <PageHeader
+        label="About"
+        title="About"
+        lede={lede}
+        aside={
+          <div className="relative w-36 sm:w-40 lg:w-full aspect-square rounded-full overflow-hidden bg-surface justify-self-end lg:justify-self-center -translate-y-8 lg:-translate-y-16 lg:-translate-x-5 animate-fade">
+            <Image
+              src={personalInfo.avatar}
+              alt={personalInfo.name}
+              fill
+              priority
+              sizes="(min-width: 1024px) 18rem, 10rem"
+              className="object-contain scale-105"
+            />
+          </div>
+        }
+      />
 
       <section className="px-6 pb-20">
         <div className="max-w-6xl mx-auto grid gap-14 lg:grid-cols-[1fr_1.4fr]">
           <div>
-            <Image
-              src="/images/avatar.png"
-              alt="Daniil Komov"
-              width={960}
-              height={874}
-              sizes="(min-width: 1024px) 14rem, 11rem"
-              className="w-44 lg:w-56 h-auto mb-10"
-            />
             <div className="space-y-4 text-muted leading-relaxed text-pretty">
               {rest.map((paragraph) => (
                 <p key={paragraph}>{paragraph}</p>
               ))}
             </div>
+            <a
+              href="/documents/Daniil-Komov-CV.pdf"
+              download="Daniil-Komov-CV.pdf"
+              className="mt-8 inline-flex w-fit items-center justify-center rounded-md border border-solid bg-solid px-4 py-2 text-sm font-medium text-on-solid transition-opacity hover:opacity-90 active:scale-[0.98]"
+            >
+              Download CV
+            </a>
           </div>
 
           <ol className="border-t border-hairline self-start">

@@ -1,7 +1,9 @@
 import type { Metadata, Viewport } from "next";
 import { Instrument_Sans, Newsreader } from "next/font/google";
+import { Suspense } from "react";
 import { Footer } from "@/components/Footer";
 import { Navigation } from "@/components/Navigation";
+import { isAuthor } from "@/lib/auth";
 import "./globals.css";
 
 const newsreader = Newsreader({
@@ -53,11 +55,17 @@ export const viewport: Viewport = {
   maximumScale: 5,
 };
 
+async function SessionNavigation() {
+  return <Navigation isAuthor={await isAuthor()} />;
+}
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${newsreader.variable} ${instrumentSans.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col bg-background text-foreground">
-        <Navigation />
+        <Suspense fallback={<Navigation />}>
+          <SessionNavigation />
+        </Suspense>
         <main className="flex-1">{children}</main>
         <Footer />
       </body>

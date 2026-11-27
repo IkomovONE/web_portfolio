@@ -16,12 +16,15 @@ The audience is a hiring manager and a recruiter on a phone. The site should loo
 
 ## Routes
 
-- `/` home: name, a four-row index of the other pages, a short "Now" block, and a closing contact band
-- `/about`: introduction, focus areas, experience, education, skills, languages
+- `/` home: name, a five-row index of the other pages, a short "Now" block, and a closing contact band
+- `/about`: introduction, focus areas, experience, education, skills, languages and CV download
 - `/projects`: numbered project rows with tags and source links
+- `/academic`: bachelor's and master's theses with publication links and PDF downloads
 - `/references`: recommendations as large quotes
 - `/blog`: list of posts, newest first; `/blog/[slug]` for each post
-- `/contact`: e-mail button, e-mail, phone (when set), GitHub, LinkedIn, location
+- `/contact`: e-mail and CV buttons, e-mail, phone (when set), GitHub, LinkedIn, location
+- `/login`: author login; there is deliberately no password reset route
+- `/admin/home`, `/admin/about`, `/admin/projects`, `/admin/references`, `/admin/blog`: authenticated content editor
 
 ## Structure
 
@@ -33,10 +36,13 @@ src/
     globals.css         design tokens, animations
     about/page.tsx
     projects/page.tsx
+    academic/page.tsx
     references/page.tsx
     blog/page.tsx
     blog/[slug]/page.tsx
     contact/page.tsx
+    login/page.tsx
+    admin/               guarded editor routes and server actions
   components/
     Navigation.tsx      header (client: active route and mobile menu)
     Footer.tsx
@@ -44,16 +50,24 @@ src/
     Line.tsx            masked line reveal for display type
     LocalTime.tsx       client only, time in Vantaa
     CopyEmail.tsx       client only, copies the address
+    admin/              accessible editor controls and image forms
   data/
-    portfolio.ts        all personal content, skills, projects, experience, sections
-    posts.ts            blog posts
+    academic.ts         thesis metadata and local download paths
+    portfolio.ts        one-time seed content and shared project types
+    posts.ts            one-time seed blog posts and date formatting
+  lib/
+    content.ts          active content shape and one-time seed
+    db.ts               SQLite access, schema validation and sessions tables
+    auth.ts             password verification, rate limits and author sessions
+    media.ts            validated Sharp image processing and local storage
 ```
 
 ## Content rules
 
-- Copy lives in `src/data/`. Components do not hardcode prose.
-- Posts have a `date` (ISO) and optional `images` with alt text. Post files live in `src/data/posts.ts`.
-- The phone number is empty until the owner supplies it. The contact page hides the row while it is empty.
+- `src/data/` is the one-time database seed. Active prose comes from SQLite via `readContent()`; edit it through the admin UI or server actions, not by editing the seed after initialisation.
+- Posts have a `date` (ISO) and optional `images` with alt text.
+- The contact page hides the phone row while the phone is empty.
+- Local content and session data live in `frontend/data/portfolio.db`; uploaded pictures live in `frontend/public/uploads/`. Both are ignored by Git and must be backed up and migrated together.
 - Do not invent projects, employers, dates, metrics, certifications, or quotes. Add a clearly marked placeholder and tell the owner which entries need real details.
 
 ## Design rules
@@ -73,6 +87,14 @@ src/
 - TypeScript strict. No `any`, no non-null assertions.
 - Do not use `ssr: false` for page content. Content must be in the prerendered HTML.
 - Read the relevant Next.js 16 guide in `node_modules/next/dist/docs/` before using an API for the first time.
+
+## Author access and storage
+
+- `.env.local` contains only the login, a salted PBKDF2 SHA-256 password hash (600,000 iterations), a random Server Actions encryption key and the database path. Never commit real credentials or replace the hash with plaintext.
+- Sessions are random opaque tokens, stored only as SHA-256 hashes in SQLite. Cookies are HTTP-only, SameSite Strict, expire after 12 hours and are Secure with the `__Host` prefix in production.
+- Every admin route and server action must call `requireAuthor()`. UI visibility alone is not authorization. Login attempts are rate limited per address and globally.
+- Uploads accept JPEG, PNG or WebP up to 8 MB. Sharp validates, rotates, resizes and converts them to WebP under a random filename. Do not accept SVG or trust the original filename.
+- Keep `.env.local`, `frontend/data/` and `frontend/public/uploads/` out of Git. When moving hosting, set new environment secrets and migrate both the database and uploaded media. Cloud database and object storage adapters can replace `db.ts` and `media.ts`.
 
 ## Before you say you are done
 

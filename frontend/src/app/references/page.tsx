@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { PageHeader } from "@/components/PageHeader";
-import { recommendations } from "@/data/portfolio";
+import { readContent } from "@/lib/db";
 
 export const metadata: Metadata = {
   title: "References",
@@ -8,6 +8,8 @@ export const metadata: Metadata = {
 };
 
 export default function ReferencesPage() {
+  const { recommendations } = readContent();
+
   return (
     <>
       <PageHeader

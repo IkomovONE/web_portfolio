@@ -8,11 +8,13 @@ export const personalInfo = {
   linkedin: "https://linkedin.com/in/daniilkomov",
   twitter: "",
   location: "Vantaa, Finland",
-  avatar: "/images/avatar.jpg",
+  avatar: "/images/avatar.png",
+  avatarWidth: 960,
+  avatarHeight: 874,
 };
 
 export const about = {
-  description: `Junior software engineer (MSc in Information Technology, graduated July 2026) focused on backend systems, cloud-native architecture and API design. Built and deployed full-stack applications with Go, TypeScript and AWS. Looking for a junior developer or cloud engineer role.
+  description: `Junior software engineer (MSc in Information Technology, graduated July 2026) focused on backend systems, cloud-native architecture and API design. Built and deployed full-stack applications with Go, TypeScript and AWS. Looking for a junior backend or cloud engineering role.
 
 Most of my work sits on AWS and I care about the parts of a system that nobody sees until they break. I am happiest close to the metal: shaping an API contract, watching a service handle real traffic, or trimming a deployment from twenty minutes down to two.`,
   focus: [
@@ -34,15 +36,20 @@ Most of my work sits on AWS and I care about the parts of a system that nobody s
     },
   ],
   highlights: [
-    "MSc in Software & Systems Engineering from LUT University (2024)",
+    "MSc in Information Technology, Digital Systems and Service Development from LUT University (2026)",
     "Full-stack development with Go, TypeScript, Python, Java",
     "Cloud-native architecture on AWS (EC2, S3, DynamoDB, Cognito, API Gateway)",
-    "Experience with Docker, Nginx, CI/CD, and microservices",
+    "Experience with Docker, Nginx, Git, SQL and MongoDB",
     "AI-assisted development (GitHub Copilot, Claude Code) and LLM API integration",
   ],
   education: [
     {
-      degree: "MSc Software and Systems Engineering",
+      degree: "MSc Information Technology, Digital Systems and Service Development",
+      school: "LUT University, Lahti campus",
+      year: "2024 to Jul 2026",
+    },
+    {
+      degree: "BSc Information Technology, Software and Systems Engineering",
       school: "LUT University, Lahti campus",
       year: "2021 to 2024",
     },
@@ -55,8 +62,8 @@ Most of my work sits on AWS and I care about the parts of a system that nobody s
 };
 
 export const skills = {
-  frontend: ["TypeScript", "React", "Vue.js", "SvelteKit", "JavaScript", "HTML", "CSS"],
-  backend: ["Go", "Python", "Java", "Node.js", "REST APIs", "FastAPI", "Gin"],
+  frontend: ["TypeScript", "React", "Vue.js", "SvelteKit", "Dart", "Flutter", "JavaScript", "HTML", "CSS"],
+  backend: ["Go", "Python", "Java", "Node.js", "REST APIs", "FastAPI", "Gin", "C", "Scala"],
   devops: [
     "AWS (EC2, S3, DynamoDB, Cognito, API Gateway)",
     "Docker",
@@ -64,10 +71,8 @@ export const skills = {
     "Git",
     "SQL",
     "MongoDB",
-    "CI/CD",
-    "Linux",
   ],
-  tools: ["VS Code", "GitHub Copilot", "Claude Code", "Postman", "Jira", "Scrum", "Firebase"],
+  tools: ["GitHub Copilot", "Claude Code", "OpenAI API", "Unity", "Jira", "Scrum", "Firebase"],
 };
 
 export const exploring = ["Kubernetes", "GraphQL", "Rust", "AI/ML integration", "System design"];
@@ -174,25 +179,9 @@ export const experience = [
     role: "Backend Developer & Integration Engineer",
     company: "Triplan Oy (Capstone Project)",
     period: "Jan 2024 to May 2024",
-    location: "LUT University / Remote",
+    location: "LUT University, Software and Systems Engineering",
     description: [
       "Built a launchpad for Triplan's solutions in a Scrum team owning backend development and system integrations",
-      "Designed and implemented REST APIs and backend services",
-      "Worked with cloud infrastructure and deployment pipelines",
-      "Collaborated in a Scrum team with sprint planning and retrospectives",
-    ],
-  },
-  {
-    id: 2,
-    role: "Software Engineering Student",
-    company: "LUT University",
-    period: "2021 to 2024",
-    location: "Lahti, Finland",
-    description: [
-      "MSc in Software and Systems Engineering (graduated July 2026)",
-      "Coursework: Operating Systems, System Programming, Foundations of Computer Science, Information Processing",
-      "Capstone project with industry partner Triplan Oy",
-      "Developed multiple full-stack projects using Go, Python, TypeScript, and cloud technologies",
     ],
   },
 ];
@@ -219,7 +208,8 @@ export const languages = [
 
 export const siteSections = [
   { href: "/about", label: "About", note: "Who I am, what I build, where I studied" },
-  { href: "/projects", label: "Projects", note: "Two shipped projects with the source public" },
+  { href: "/projects", label: "Projects", note: "Software projects with the source public" },
+  { href: "/academic", label: "Academic work", note: "My bachelor's and master's theses at LUT University" },
   { href: "/references", label: "References", note: "What the people I worked with say" },
   { href: "/blog", label: "Blog", note: "Notes on building and running software" },
 ];
@@ -227,5 +217,5 @@ export const siteSections = [
 export const nowItems = [
   { label: "Working on", text: "This website, and writing up what I learn while building and running it." },
   { label: "Learning", text: exploring.join(", ") },
-  { label: "Looking for", text: "Junior developer or cloud engineer roles" },
+  { label: "Looking for", text: "Junior backend or cloud engineering roles" },
 ];

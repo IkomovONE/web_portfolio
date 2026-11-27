@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHeader } from "@/components/PageHeader";
-import { formatPostDate, posts } from "@/data/posts";
+import { formatPostDate } from "@/data/posts";
+import { readContent } from "@/lib/db";
 
 export const metadata: Metadata = {
   title: "Blog",
@@ -9,6 +10,8 @@ export const metadata: Metadata = {
 };
 
 export default function BlogPage() {
+  const { posts } = readContent();
+
   return (
     <>
       <PageHeader label="Blog" title="Blog" lede="Notes on building, deploying and running software." />

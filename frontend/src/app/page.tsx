@@ -3,12 +3,18 @@ import Link from "next/link";
 import { CopyEmail } from "@/components/CopyEmail";
 import { Line } from "@/components/Line";
 import { LocalTime } from "@/components/LocalTime";
-import { nowItems, personalInfo, siteSections } from "@/data/portfolio";
+import { siteSections } from "@/data/portfolio";
+import { readContent } from "@/lib/db";
 
 export default function Home() {
+  const { personalInfo, nowItems } = readContent();
+  const nameParts = personalInfo.name.trim().split(/\s+/);
+  const firstName = nameParts.shift() || personalInfo.name;
+  const lastName = nameParts.join(" ");
+
   return (
     <>
-      <section className="min-h-[92svh] flex flex-col justify-between px-6 pt-32 pb-12 lg:pt-40">
+      <section className="min-h-[92svh] flex flex-col justify-between px-6 pt-32 pb-12 lg:pt-36">
         <div className="max-w-6xl mx-auto w-full flex items-center justify-between text-sm text-muted animate-fade">
           <span>{personalInfo.title}</span>
           <span className="tabular-nums">
@@ -16,30 +22,31 @@ export default function Home() {
           </span>
         </div>
 
-        <div className="max-w-6xl mx-auto w-full grid grid-cols-1 lg:grid-cols-[1fr_minmax(0,18rem)] items-end gap-10 mt-16">
+        <div className="max-w-6xl mx-auto w-full grid grid-cols-1 lg:grid-cols-[1fr_minmax(0,18rem)] items-end gap-10 mt-12">
           <h1 className="font-display text-[clamp(4.5rem,24vw,15rem)] leading-[0.86] tracking-[-0.045em]">
-            <Line>Daniil</Line>
+            <Line>{firstName}</Line>
             <Line delay={120}>
-              <span className="italic text-accent">Komov</span>
+              <span className="italic text-accent">{lastName}</span>
             </Line>
           </h1>
-          <Image
-            src="/images/avatar.png"
-            alt="Daniil Komov"
-            width={960}
-            height={874}
-            priority
-            sizes="(min-width: 1024px) 18rem, 9rem"
-            className="w-32 sm:w-40 lg:w-full h-auto justify-self-end lg:justify-self-stretch animate-fade"
-          />
+          <div className="relative w-36 sm:w-40 lg:w-full aspect-square rounded-full overflow-hidden bg-surface justify-self-end lg:justify-self-center -translate-y-8 lg:-translate-y-16 lg:-translate-x-5 animate-fade">
+            <Image
+              src={personalInfo.avatar}
+              alt={personalInfo.name}
+              fill
+              priority
+              sizes="(min-width: 1024px) 18rem, 10rem"
+              className="object-contain scale-105"
+            />
+          </div>
         </div>
 
         <div
-          className="max-w-6xl mx-auto w-full grid gap-8 md:grid-cols-[1fr_auto] md:items-end mt-12 animate-rise"
+          className="max-w-6xl mx-auto w-full grid gap-8 md:grid-cols-[1fr_auto] md:items-end mt-8 animate-rise"
           style={{ animationDelay: "300ms" }}
         >
           <p className="max-w-xl text-xl lg:text-2xl leading-snug text-pretty">{personalInfo.tagline}</p>
-          <p className="text-sm text-muted md:text-right">Open to junior developer and cloud engineer roles.</p>
+          <p className="text-sm text-muted md:text-right">Open to junior backend and cloud engineering roles.</p>
         </div>
       </section>
 
@@ -51,7 +58,7 @@ export default function Home() {
               href={section.href}
               className="group grid grid-cols-[2.5rem_1fr] md:grid-cols-[4rem_1fr_minmax(0,20rem)] items-baseline gap-x-4 md:gap-x-10 border-t border-hairline py-7 md:py-10 transition-colors duration-300 hover:bg-surface"
             >
-              <span className="text-sm tabular-nums text-subtle pt-2">0{index + 1}</span>
+              <span className="text-sm tabular-nums text-subtle pt-2">{String(index + 1).padStart(2, "0")}</span>
               <span className="font-display text-[clamp(3rem,9vw,8rem)] leading-none tracking-[-0.035em] transition-all duration-500 group-hover:translate-x-4 group-hover:text-accent">
                 {section.label}
               </span>

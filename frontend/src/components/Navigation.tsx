@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { siteSections } from "@/data/portfolio";
 
-export function Navigation() {
+export function Navigation({ isAuthor = false }: { isAuthor?: boolean }) {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
@@ -24,12 +24,12 @@ export function Navigation() {
         scrolled || open ? "bg-background border-hairline" : "bg-transparent border-transparent"
       }`}
     >
-      <nav aria-label="Main" className="max-w-6xl mx-auto h-16 lg:h-20 flex items-center justify-between">
-        <Link href="/" onClick={() => setOpen(false)} className="font-display text-xl tracking-tight">
+      <nav aria-label="Main" className="max-w-6xl mx-auto h-16 lg:h-20 flex items-center justify-between gap-6">
+        <Link href="/" onClick={() => setOpen(false)} className="shrink-0 font-display text-xl tracking-tight">
           Daniil Komov
         </Link>
 
-        <ul className="hidden lg:flex items-center gap-9">
+        <ul className="hidden lg:flex items-center gap-7">
           {siteSections.map((section) => {
             const active = isActive(section.href);
             return (
@@ -48,13 +48,21 @@ export function Navigation() {
           })}
         </ul>
 
-        <Link
-          href="/contact"
-          aria-current={isActive("/contact") ? "page" : undefined}
-          className="hidden lg:inline-flex items-center rounded-md bg-solid px-3.5 py-1.5 text-sm font-medium text-on-solid transition-opacity hover:opacity-90 active:scale-[0.98]"
-        >
-          Get in touch
-        </Link>
+        <div className="hidden lg:flex shrink-0 items-center gap-2">
+          <Link
+            href="/contact"
+            aria-current={isActive("/contact") ? "page" : undefined}
+            className="inline-flex items-center rounded-md bg-solid px-3.5 py-1.5 text-sm font-medium text-on-solid transition-opacity hover:opacity-90 active:scale-[0.98]"
+          >
+            Get in touch
+          </Link>
+          <Link
+            href={isAuthor ? "/admin/home" : "/login"}
+            className="inline-flex items-center rounded-md border border-hairline px-3.5 py-1.5 text-sm font-medium transition-colors hover:bg-tint active:scale-[0.98]"
+          >
+            {isAuthor ? "Edit content" : "Author's log in"}
+          </Link>
+        </div>
 
         <button
           type="button"
@@ -82,13 +90,20 @@ export function Navigation() {
                 </Link>
               </li>
             ))}
-            <li className="pt-6">
+            <li className="flex flex-wrap gap-3 pt-6">
               <Link
                 href="/contact"
                 onClick={() => setOpen(false)}
                 className="inline-flex rounded-md bg-solid px-4 py-2 text-sm font-medium text-on-solid"
               >
                 Get in touch
+              </Link>
+              <Link
+                href={isAuthor ? "/admin/home" : "/login"}
+                onClick={() => setOpen(false)}
+                className="inline-flex rounded-md border border-hairline px-4 py-2 text-sm font-medium"
+              >
+                {isAuthor ? "Edit content" : "Author's log in"}
               </Link>
             </li>
           </ul>

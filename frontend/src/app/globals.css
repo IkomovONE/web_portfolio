@@ -5,7 +5,7 @@
   --surface: #ebe6d9;
   --foreground: #17150f;
   --muted: #5c574c;
-  --subtle: #767063;
+  --subtle: #6b6457;
   --hairline: #d3ccbb;
   --accent: #b03a1c;
   --solid: #b03a1c;
@@ -87,7 +87,7 @@ body {
 
 ::selection {
   background: var(--tint);
-  color: var(--accent);
+  color: var(--foreground);
 }
 
 :focus-visible {

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { PageHeader } from "@/components/PageHeader";
 import { ProjectGallery } from "@/components/ProjectGallery";
-import { projects } from "@/data/portfolio";
+import { readContent } from "@/lib/db";
 
 export const metadata: Metadata = {
   title: "Projects",
@@ -9,6 +9,8 @@ export const metadata: Metadata = {
 };
 
 export default function ProjectsPage() {
+  const { projects } = readContent();
+
   return (
     <>
       <PageHeader label="Projects" title="Projects" lede="Built during my studies and in my own time. The source for each is public." />

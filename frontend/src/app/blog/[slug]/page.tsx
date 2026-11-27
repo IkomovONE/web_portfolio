@@ -3,17 +3,18 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import { formatPostDate, getPost, posts } from "@/data/posts";
+import { formatPostDate } from "@/data/posts";
+import { readContent } from "@/lib/db";
 
 type Params = Promise<{ slug: string }>;
 
 export function generateStaticParams() {
-  return posts.map((post) => ({ slug: post.slug }));
+  return readContent().posts.map((post) => ({ slug: post.slug }));
 }
 
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const { slug } = await params;
-  const post = getPost(slug);
+  const post = readContent().posts.find((item) => item.slug === slug);
   if (!post) return { title: "Not found" };
   return { title: post.title, description: post.excerpt };
 }
@@ -28,7 +29,7 @@ export default function PostPage({ params }: { params: Params }) {
 
 async function Post({ params }: { params: Params }) {
   const { slug } = await params;
-  const post = getPost(slug);
+  const post = readContent().posts.find((item) => item.slug === slug);
   if (!post) notFound();
 
   return (
